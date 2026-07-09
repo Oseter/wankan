@@ -1,0 +1,13 @@
+[
+  {
+    "name": "万刊示范",
+    "slug": "wankan-demo",
+    "owner": "Oseter",
+    "description": "万刊网示范刊物，展示完整的投稿-审稿-发刊流程",
+    "tags": ["示范", "综合", "测试"],
+    "url": "https://oseter.github.io/wankan-demo/",
+    "repo": "https://github.com/Oseter/wankan-demo",
+    "rss": "https://oseter.github.io/wankan-demo/feed.xml",
+    "createdAt": "2026-07-09"
+  }
+]

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>万刊网 — 独立刊物发布平台</title>
+  <meta name="description" content="万刊网是一个去中心化的刊物发布平台，任何人都可以创建刊物、投稿，不依附于任何组织。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>万刊网</h1>
+      <p class="tagline">独立的刊物发布平台 · 不依附于任何组织</p>
+      <p class="subtitle">任何人都可以创建刊物，任何人都可以投稿</p>
+      <div class="hero-actions">
+        <a href="#publications" class="btn btn-primary">浏览刊物</a>
+        <a href="#how" class="btn btn-outline">工作原理</a>
+        <a href="#rules" class="btn btn-outline">平台规则</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">📋 万刊网</a>
+      <div class="nav-links">
+        <a href="#publications">刊物</a>
+        <a href="#how">工作原理</a>
+        <a href="#rules">规则</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Oseter/wankan" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 刊物列表 -->
+    <section id="publications" class="section">
+      <h2>刊物目录</h2>
+      <p class="section-desc">以下是万刊网上已注册的刊物。每个刊物都是独立的 GitHub 仓库，拥有完全的自主权。</p>
+      <div id="pub-list" class="pub-grid">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- 工作原理 -->
+    <section id="how" class="section">
+      <h2>工作原理</h2>
+      <p class="section-desc">万刊网不依赖任何服务器，基于 GitHub 生态运行。</p>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-icon">🏠</div>
+          <h3>总站首页</h3>
+          <p>你正在看的这个页面。纯静态 HTML，由 GitHub Pages 托管。数据源是一个 JSON 文件，收录所有刊物信息。</p>
+          <code>GitHub Pages</code>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">📖</div>
+          <h3>刊物站点</h3>
+          <p>每个刊物是一个独立的 GitHub 仓库，拥有自己的 Pages 站点。刊物主编对内容有完全控制权。</p>
+          <code>GitHub Pages</code>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">📝</div>
+          <h3>投稿与审稿</h3>
+          <p>投稿 = 创建 GitHub Issue。审稿 = 给 Issue 打标签：待审 → 返修 / 录用 / 拒稿。全程公开透明。</p>
+          <code>GitHub Issues + Labels</code>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">⚙️</div>
+          <h3>发刊</h3>
+          <p>主编将录用的文章编入一期期刊，GitHub Actions 自动编译生成静态页面并发布。</p>
+          <code>GitHub Actions</code>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">📡</div>
+          <h3>订阅</h3>
+          <p>每个刊物自动生成 RSS 订阅源，读者可用任何 RSS 阅读器订阅，新文章发布时自动推送。</p>
+          <code>RSS feed.xml</code>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">🔄</div>
+          <h3>表单中转</h3>
+          <p>不想用 GitHub 的投稿者可通过网站表单投稿，由 Cloudflare Worker 中转创建 Issue。</p>
+          <code>Cloudflare Worker</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平台规则 -->
+    <section id="rules" class="section">
+      <h2>平台规则</h2>
+      <div class="rules-content">
+        <div class="rule-block">
+          <h3>一、总则</h3>
+          <ol>
+            <li>万刊网是一个<strong>去中心化</strong>的刊物发布平台，不依附于任何组织。</li>
+            <li>平台本身只维护一个刊物目录（JSON 文件），不存储任何文章内容。</li>
+            <li>每个刊物是独立的 GitHub 仓库，刊物拥有者对内容负有完全责任。</li>
+            <li>万刊网不审查、不编辑、不删除任何刊物内容。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>二、刊物创建</h3>
+          <ol>
+            <li>任何拥有 GitHub 账号的人都可以创建刊物。</li>
+            <li>创建刊物需 Fork 刊物模板仓库，修改 <code>config.json</code> 中的刊物信息。</li>
+            <li>将刊物信息提交到总站 <code>publications.json</code>（通过 Pull Request）。</li>
+            <li>刊物名称不得与已有刊物重复，不得包含违法或侵权内容。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>三、投稿</h3>
+          <ol>
+            <li>任何人都可以向任何刊物投稿，无需注册。</li>
+            <li>投稿方式有两种：
+              <ul>
+                <li><strong>GitHub Issue</strong>：在刊物仓库创建 Issue，使用投稿模板填写。</li>
+                <li><strong>网站表单</strong>：在刊物站点填写投稿表单，由 Worker 中转创建 Issue。</li>
+              </ul>
+            </li>
+            <li>投稿内容须为作者原创，或已获得授权。</li>
+            <li>投稿时须提供作者署名和联系邮箱。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>四、审稿</h3>
+          <ol>
+            <li>审稿由刊物主编（仓库拥有者）全权负责，万刊网不干预。</li>
+            <li>审稿状态通过 GitHub Labels 标记：
+              <ul>
+                <li><span class="label label-pending">待审</span> — 新投稿，等待审阅</li>
+                <li><span class="label label-revise">返修</span> — 需要修改后重新提交</li>
+                <li><span class="label label-accept">录用</span> — 已录用，待发刊</li>
+                <li><span class="label label-reject">拒稿</span> — 未被采用</li>
+              </ul>
+            </li>
+            <li>审稿过程完全公开，所有讨论记录在 GitHub Issue 中。</li>
+            <li>主编可自行制定更详细的审稿规则。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>五、发刊</h3>
+          <ol>
+            <li>主编将录用的文章编入一期期刊，触发 GitHub Actions 自动编译。</li>
+            <li>发刊后文章以静态 HTML 形式发布到刊物站点。</li>
+            <li>同时更新 RSS 订阅源，通知订阅者。</li>
+            <li>已发刊的文章不可修改，如需更正以勘误形式发布。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>六、订阅</h3>
+          <ol>
+            <li>每个刊物自动生成 RSS 订阅源（feed.xml）。</li>
+            <li>读者可用任何 RSS 阅读器订阅。</li>
+            <li>万刊网不收集读者信息，不推送通知。</li>
+          </ol>
+        </div>
+        <div class="rule-block">
+          <h3>七、内容责任</h3>
+          <ol>
+            <li>刊物内容的法律责任由刊物拥有者承担。</li>
+            <li>文章内容的法律责任由作者承担。</li>
+            <li>万刊网仅提供技术平台，不对任何内容负责。</li>
+            <li>如发现违法内容，应向对应刊物的主编反映，或向 GitHub 举报。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2>常见问题</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>万刊网是免费的吗？</summary>
+          <p>是的。万刊网基于 GitHub 生态，GitHub 的免费额度完全够用：无限公开仓库、GitHub Pages、Actions（每月 2000 分钟）、Issues。Cloudflare Worker 免费额度每天 10 万次请求。</p>
+        </details>
+        <details class="faq-item">
+          <summary>需要服务器吗？</summary>
+          <p>不需要。所有功能都通过 GitHub Pages（静态托管）、GitHub Issues（投稿审稿）、GitHub Actions（自动编译）、Cloudflare Worker（表单中转）实现。零服务器、零运维。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何创建自己的刊物？</summary>
+          <p>1. Fork 刊物模板仓库 → 2. 修改 <code>config.json</code> → 3. 启用 GitHub Pages → 4. 提交 Pull Request 到总站 <code>publications.json</code>。详细步骤见刊物模板仓库的 README。</p>
+        </details>
+        <details class="faq-item">
+          <summary>投稿者需要 GitHub 账号吗？</summary>
+          <p>不一定。有 GitHub 账号的可以直接通过 Issue 投稿。没有的可以通过刊物站点的投稿表单投稿，由 Cloudflare Worker 中转创建 Issue。</p>
+        </details>
+        <details class="faq-item">
+          <summary>审稿标准是什么？</summary>
+          <p>审稿标准由每个刊物的主编自行制定。万刊网不设统一标准，也不干预审稿过程。请在具体刊物的站点上查看其审稿说明。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 注册新刊物 -->
+    <section class="section cta-section">
+      <h2>创建你的刊物</h2>
+      <p> Fork 刊物模板，三分钟拥有独立刊物站点。</p>
+      <a href="https://github.com/Oseter/wankan-demo/fork" target="_blank" class="btn btn-primary btn-large">Fork 刊物模板</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>万刊网 · 去中心化刊物发布平台</p>
+      <p class="footer-tech">GitHub Pages + Issues + Actions + Form 中转 + RSS</p>
+      <p><a href="https://github.com/Oseter/wankan">GitHub</a> · <a href="https://oseter.github.io/wankan-demo/">示范刊物</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
